@@ -1,0 +1,19 @@
+﻿@model magaza.Models.Hakkimizda
+@{
+    ViewData["Title"] = "Hakkımızda";
+}
+
+<h2 class="mb-4">Hakkımızda</h2>
+
+<div class="card shadow-sm">
+    <div class="card-body">
+        @if (Model == null || string.IsNullOrWhiteSpace(Model.Aciklama))
+        {
+            <p class="text-muted mb-0">Henüz bir açıklama eklenmemiş.</p>
+        }
+        else
+        {
+            @Html.Raw(Model.Aciklama)
+        }
+    </div>
+</div>

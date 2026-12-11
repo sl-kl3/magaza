@@ -1,0 +1,100 @@
+﻿@model List<Product>
+@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<!-- Üst İstatistik Kartları -->
+<div class="row row-deck row-cards mb-4">
+    <div class="col-sm-6 col-lg-3">
+        <div class="card">
+            <div class="card-body">
+                <div class="d-flex align-items-center">
+                    <div class="subheader">Toplam Kategori</div>
+                    <span class="ms-auto text-primary"><i class="ti ti-category fs-2"></i></span>
+                </div>
+                <div class="h1 mb-0 mt-2">@ViewBag.TotalCategories</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-sm-6 col-lg-3">
+        <div class="card">
+            <div class="card-body">
+                <div class="d-flex align-items-center">
+                    <div class="subheader">Toplam Ürün</div>
+                    <span class="ms-auto text-green"><i class="ti ti-box fs-2"></i></span>
+                </div>
+                <div class="h1 mb-0 mt-2">@ViewBag.TotalProducts</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-sm-6 col-lg-3">
+        <div class="card">
+            <div class="card-body">
+                <div class="d-flex align-items-center">
+                    <div class="subheader">Toplam Stok</div>
+                    <span class="ms-auto text-azure"><i class="ti ti-packages fs-2"></i></span>
+                </div>
+                <div class="h1 mb-0 mt-2">@ViewBag.TotalStock</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-sm-6 col-lg-3">
+        <div class="card">
+            <div class="card-body">
+                <div class="d-flex align-items-center">
+                    <div class="subheader">Kritik Stok (&le; 5)</div>
+                    <span class="ms-auto text-red"><i class="ti ti-alert-triangle fs-2"></i></span>
+                </div>
+                <div class="h1 mb-0 mt-2">@ViewBag.LowStockCount</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Son Eklenen Ürünler Tablosu -->
+<div class="card">
+    <div class="card-header">
+        <h3 class="card-title">Son Eklenen Ürünler</h3>
+    </div>
+    <div class="table-responsive">
+        <table class="table table-vcenter card-table">
+            <thead>
+                <tr>
+                    <th>Ürün Adı</th>
+                    <th>Kategori</th>
+                    <th>Fiyat</th>
+                    <th>Stok</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model.Count == 0)
+                {
+                    <tr>
+                        <td colspan="4" class="text-center text-secondary py-4">
+                            Henüz ürün eklenmemiş. Bir sonraki adımlarda kategori ve ürün eklemeye başlayacağız.
+                        </td>
+                    </tr>
+                }
+                else
+                {
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td>@item.Name</td>
+                            <td class="text-secondary">@(item.Category?.Name ?? "-")</td>
+                            <td>@item.Price.ToString("C2")</td>
+                            <td>
+                                <span class="badge @(item.Stock <= 5 ? "bg-red-lt" : "bg-green-lt")">
+                                    @item.Stock adet
+                                </span>
+                            </td>
+                        </tr>
+                    }
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

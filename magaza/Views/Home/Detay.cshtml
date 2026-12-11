@@ -1,0 +1,81 @@
+﻿@model magaza.Models.Product
+@{
+    ViewData["Title"] = Model.Name;
+}
+
+<div class="mb-3">
+    <a asp-action="Index" class="btn btn-outline-secondary btn-sm">
+        &larr; Mağazaya Dön
+    </a>
+</div>
+
+<div class="card border-0 shadow-sm rounded-4 overflow-hidden">
+    <div class="row g-0">
+        <!-- Sol Taraf: Ürün Görseli -->
+        <div class="col-md-5 bg-light d-flex align-items-center justify-content-center" style="min-height: 360px;">
+            @if (!string.IsNullOrEmpty(Model.ImageUrl))
+            {
+                <img src="@Model.ImageUrl" alt="@Model.Name"
+                     class="img-fluid w-100 h-100" style="max-height: 450px; object-fit: cover;" />
+            }
+            else
+            {
+                <div class="text-muted py-5">Görsel Yok</div>
+            }
+        </div>
+
+        <!-- Sağ Taraf: Ürün Bilgileri -->
+        <div class="col-md-7">
+            <div class="card-body p-4 p-md-5 d-flex flex-column h-100">
+                <div class="mb-2">
+                    <span class="badge bg-light text-dark border px-3 py-2">
+                        @(Model.Category?.Name ?? "Genel")
+                    </span>
+                </div>
+
+                <h1 class="h2 fw-bold mb-3">@Model.Name</h1>
+
+                <div class="fs-2 fw-bold text-primary mb-3">
+                    @Model.Price.ToString("C2")
+                </div>
+
+                <div class="mb-4">
+                    @if (Model.Stock > 0)
+                    {
+                        <span class="badge bg-success-subtle text-success fs-6 px-3 py-2">
+                            Stokta Var (@Model.Stock adet)
+                        </span>
+                    }
+                    else
+                    {
+                        <span class="badge bg-danger-subtle text-danger fs-6 px-3 py-2">
+                            Stokta Yok
+                        </span>
+                    }
+                </div>
+
+                <h6 class="text-uppercase text-muted small fw-bold mb-2">Ürün Açıklaması</h6>
+                <p class="text-secondary mb-4" style="white-space: pre-line;">
+                    @(string.IsNullOrWhiteSpace(Model.Description) ? "Bu ürün için henüz açıklama eklenmemiş." : Model.Description)
+                </p>
+                @if (Model.Stock > 0)
+                {
+                    <form asp-controller="Cart" asp-action="Add" method="post" class="d-flex gap-2 mb-3">
+                        <input type="hidden" name="id" value="@Model.Id" />
+                        <input type="number" name="quantity" value="1" min="1" max="@Model.Stock"
+                               class="form-control" style="width: 90px;" />
+                        <button type="submit" class="btn btn-primary">Sepete Ekle</button>
+                    </form>
+                }
+                <div class="mt-auto pt-3 border-top d-flex gap-2">
+                    <a asp-action="Index" asp-route-categoryId="@Model.CategoryId" class="btn btn-dark">
+                        Benzer Ürünler
+                    </a>
+                    <a asp-action="Index" class="btn btn-outline-secondary">
+                        Tüm Ürünler
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

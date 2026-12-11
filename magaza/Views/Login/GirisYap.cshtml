@@ -1,0 +1,111 @@
+﻿@model magaza.Models.Admin
+@{
+    ViewBag.Title = "Giriş Yap";
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Giriş</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            background-color: #f4f7f6;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+        .login-container {
+            background-color: #ffffff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 400px;
+        }
+        h2 {
+            margin-bottom: 20px;
+            color: #333333;
+            text-align: center;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            color: #666666;
+            font-size: 14px;
+        }
+        input[type="text"],
+        input[type="password"] {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #cccccc;
+            border-radius: 4px;
+            font-size: 14px;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+        input[type="text"]:focus,
+        input[type="password"]:focus {
+            border-color: #007bff;
+        }
+        .btn-submit {
+            width: 100%;
+            padding: 12px;
+            background-color: #007bff;
+            border: none;
+            border-radius: 4px;
+            color: #ffffff;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+        .btn-submit:hover {
+            background-color: #0056b3;
+        }
+        .uyari {
+            color: red;
+            text-align: center;
+            margin-bottom: 15px;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <div class="login-container">
+        <h2>Yönetici Girişi</h2>
+
+        @if (ViewBag.Uyari != null)
+        {
+            <div class="uyari">@ViewBag.Uyari</div>
+        }
+
+        <form action="/Login/GirisYap" method="POST">
+            @Html.AntiForgeryToken()
+            <div class="form-group">
+                <label for="KullaniciAdi">Kullanıcı Adı</label>
+                <input type="text" id="KullaniciAdi" name="KullaniciAdi" placeholder="Kullanıcı Adınızı Giriniz" required autocomplete="username" />
+            </div>
+
+            <div class="form-group">
+                <label for="Sifre">Şifre</label>
+                <input type="password" id="Sifre" name="Sifre" placeholder="Şifrenizi Giriniz" required autocomplete="current-password" />
+            </div>
+
+            <button type="submit" class="btn-submit">Oturum Aç</button>
+        </form>
+    </div>
+</body>
+</html>

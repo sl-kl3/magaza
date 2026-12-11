@@ -1,0 +1,64 @@
+﻿@model List<magaza.Models.Iletisim>
+@{
+    ViewData["Title"] = "Gelen Mesajlar";
+}
+
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success alert-dismissible" role="alert">
+        @TempData["Success"]
+        <a class="btn-close" data-bs-dismiss="alert" aria-label="close"></a>
+    </div>
+}
+
+<div class="card">
+    <div class="card-header">
+        <h3 class="card-title">Mesaj Listesi (@Model.Count)</h3>
+    </div>
+    <div class="table-responsive">
+        <table class="table table-vcenter card-table">
+            <thead>
+                <tr>
+                    <th>Tarih</th>
+                    <th>Ad Soyad</th>
+                    <th>Mail</th>
+                    <th>Konu</th>
+                    <th>Mesaj</th>
+                    <th class="text-end">İşlem</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model.Count == 0)
+                {
+                    <tr>
+                        <td colspan="6" class="text-center text-secondary py-4">
+                            Henüz mesaj yok.
+                        </td>
+                    </tr>
+                }
+                else
+                {
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td class="text-secondary">@item.Tarih.ToString("dd.MM.yyyy HH:mm")</td>
+                            <td class="fw-medium">@item.Ad @item.Soyad</td>
+                            <td>@item.MailAdresi</td>
+                            <td>@item.Konu</td>
+                            <td style="white-space: normal; min-width: 220px;">@item.Mesaj</td>
+                            <td class="text-end">
+                                <form asp-action="Delete" asp-route-id="@item.IletisimId" method="post" class="d-inline"
+                                      onsubmit="return confirm('Bu mesajı silmek istediğine emin misin?');">
+                                    @Html.AntiForgeryToken()
+                                    <button type="submit" class="btn btn-sm btn-outline-danger">
+                                        <i class="ti ti-trash me-1"></i> Sil
+                                    </button>
+                                </form>
+                            </td>
+                        </tr>
+                    }
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
