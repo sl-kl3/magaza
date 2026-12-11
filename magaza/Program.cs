@@ -156,7 +156,7 @@ using (var scope = app.Services.CreateScope())
     {
         db.Hakkimizdas.Add(new Hakkimizda
         {
-            Aciklama = "<p>Maðazamýza hoþ geldiniz. Kaliteli ürünleri uygun fiyatlarla sizlerle buluþturuyoruz.</p>"
+            Aciklama = "<p>Maðazamýza Hoþ Geldiniz. Kaliteli ürünleri uygun fiyatlarla sizlerle buluþturuyoruz.</p>"
         });
         db.SaveChanges();
     }
